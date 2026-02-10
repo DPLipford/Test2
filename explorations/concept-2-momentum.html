@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMG — Concept 2: Momentum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800;900&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CONCEPT 2: MOMENTUM
+   Art Direction: Bold geometric energy, dynamic
+   angles, gradient mesh, faceted crystal motifs
+   inspired by the NMG icon
+   ============================================ */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --blue: #005baa;
+  --blue-bright: #1a7fd4;
+  --navy: #00346d;
+  --navy-deep: #001a3a;
+  --orange: #db6b30;
+  --orange-bright: #ef8a50;
+  --white: #ffffff;
+  --off-white: #f7f9fc;
+  --gray-100: #eef2f7;
+  --gray-200: #dce3ed;
+  --gray-400: #94a3b8;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --angle: 6deg;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Libre Franklin', sans-serif;
+  color: var(--text-primary);
+  background: var(--white);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5 { font-family: 'Prompt', sans-serif; }
+
+/* ---- Navigation ---- */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 0 3rem;
+  height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 26, 58, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-logo svg { height: 32px; width: auto; }
+
+.nav-center {
+  display: flex;
+  gap: 0;
+  list-style: none;
+}
+
+.nav-center a {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.nav-center a:hover {
+  color: var(--white);
+  background: rgba(255,255,255,0.06);
+}
+
+.nav-right {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.nav-login {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+
+.nav-cta {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: var(--white);
+  background: var(--orange);
+  padding: 0.6rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.2));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-cta:hover::before { opacity: 1; }
+.nav-cta:hover { transform: translateY(-1px); }
+
+/* ---- Hero ---- */
+.hero {
+  min-height: 100vh;
+  background: var(--navy-deep);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 6rem 3rem;
+}
+
+/* Geometric background pattern */
+.hero-geo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-geo::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 80vw;
+  height: 80vw;
+  background: conic-gradient(from 180deg at 50% 50%, var(--navy-deep) 0deg, var(--navy) 120deg, var(--blue) 240deg, var(--navy-deep) 360deg);
+  opacity: 0.5;
+  animation: geoRotate 40s linear infinite;
+}
+
+.hero-geo::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -20%;
+  width: 60vw;
+  height: 60vw;
+  background: conic-gradient(from 0deg at 50% 50%, var(--navy-deep) 0deg, rgba(219, 107, 48, 0.3) 120deg, var(--navy) 240deg, var(--navy-deep) 360deg);
+  opacity: 0.4;
+  animation: geoRotate 50s linear infinite reverse;
+}
+
+@keyframes geoRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Diagonal accent lines */
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.06;
+}
+
+.hero-lines::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.5) 80px,
+    rgba(255,255,255,0.5) 81px
+  );
+}
+
+/* Faceted crystal shape (inspired by icon) */
+.hero-crystal {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 480px;
+  height: 480px;
+  opacity: 0.08;
+}
+
+.hero-crystal svg { width: 100%; height: 100%; }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.hero-tag-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--orange);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+.hero-tag span {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.5rem, 7.5vw, 6.5rem);
+  line-height: 0.95;
+  color: var(--white);
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+}
+
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-bright) 50%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-title .outline-text {
+  -webkit-text-stroke: 2px rgba(255,255,255,0.25);
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.5);
+  max-width: 520px;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.btn-gradient {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+  color: var(--white);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.btn-gradient:hover::before { opacity: 1; }
+.btn-gradient:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(219, 107, 48, 0.35); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  padding: 1rem 1.5rem;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.3s;
+}
+
+.btn-ghost:hover { color: var(--white); }
+
+.hero-stats {
+  display: flex;
+  gap: 3rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-value {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hero-stat-value .accent { color: var(--orange); }
+
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.4rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---- Angled Divider ---- */
+.angle-divider {
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+.angle-divider::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 100%;
+  background: var(--white);
+  transform-origin: bottom right;
+  transform: skewY(-2deg);
+}
+
+.angle-divider-reverse {
+  background: var(--white);
+}
+
+.angle-divider-reverse::after {
+  background: var(--navy-deep);
+  transform: skewY(2deg);
+  transform-origin: bottom left;
+}
+
+.angle-divider-to-gray::after { background: var(--off-white); }
+.angle-divider-from-gray { background: var(--off-white); }
+.angle-divider-from-gray::after { background: var(--white); transform: skewY(2deg); transform-origin: bottom left; }
+
+/* ---- Services Section ---- */
+.services {
+  padding: 6rem 3rem 8rem;
+  background: var(--white);
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+}
+
+.section-header-left { max-width: 560px; }
+
+.section-tag {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-tag::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  background: var(--orange);
+  border-radius: 3px;
+}
+
+.section-title {
+  font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.section-desc {
+  font-size: 1rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+  max-width: 320px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--gray-200);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.service-cell {
+  background: var(--white);
+  padding: 2.5rem;
+  transition: all 0.4s;
+  position: relative;
+}
+
+.service-cell::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 2.5rem;
+  right: 2.5rem;
+  height: 3px;
+  background: linear-gradient(90deg, var(--orange), var(--blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s;
+}
+
+.service-cell:hover { background: var(--off-white); }
+.service-cell:hover::after { transform: scaleX(1); }
+
+.service-cell-number {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--gray-100);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+  transition: color 0.4s;
+}
+
+.service-cell:hover .service-cell-number { color: var(--gray-200); }
+
+.service-cell h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+
+.service-cell p {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.service-cell-link {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--blue);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: gap 0.3s, color 0.3s;
+}
+
+.service-cell-link:hover {
+  gap: 0.8rem;
+  color: var(--orange);
+}
+
+/* ---- Split Feature: OneShop ---- */
+.split-feature {
+  padding: 8rem 3rem;
+  background: var(--off-white);
+}
+
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.split-visual {
+  position: relative;
+}
+
+.split-mockup {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--navy);
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0, 52, 109, 0.2);
+}
+
+.split-mockup-bar {
+  height: 36px;
+  background: var(--navy-deep);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  gap: 0.5rem;
+}
+
+.split-mockup-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+
+.split-mockup-body {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.split-mockup-card {
+  aspect-ratio: 3/4;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.split-mockup-card-img {
+  height: 55%;
+  background: linear-gradient(135deg, rgba(0, 91, 170, 0.3), rgba(219, 107, 48, 0.2));
+}
+
+.split-mockup-card-text {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.split-mockup-card-text span:nth-child(1) {
+  height: 8px;
+  width: 80%;
+  background: rgba(255,255,255,0.15);
+  border-radius: 4px;
+}
+
+.split-mockup-card-text span:nth-child(2) {
+  height: 6px;
+  width: 50%;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+}
+
+.split-mockup-card-text span:nth-child(3) {
+  height: 8px;
+  width: 60%;
+  background: var(--orange);
+  border-radius: 4px;
+  opacity: 0.6;
+  margin-top: 0.25rem;
+}
+
+.split-badge {
+  position: absolute;
+  bottom: -1.5rem;
+  right: -1.5rem;
+  background: var(--orange);
+  color: var(--white);
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(219, 107, 48, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.split-content .section-tag { margin-bottom: 1.25rem; }
+
+.split-content h2 {
+  font-weight: 800;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+  margin-bottom: 1.25rem;
+}
+
+.split-content .lead {
+  font-size: 1.1rem;
+  color: var(--gray-600);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.feature-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.feature-check {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--blue), var(--blue-bright));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.feature-check svg { width: 14px; height: 14px; }
+
+.feature-item h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.15rem;
+}
+
+.feature-item p {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.5;
+}
+
+/* ---- Momentum Stats ---- */
+.momentum-stats {
+  padding: 6rem 3rem;
+  background: var(--navy-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.momentum-stats::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 200px,
+    rgba(255,255,255,0.02) 200px,
+    rgba(255,255,255,0.02) 201px
+  );
+}
+
+.stats-row {
+  display: flex;
+  justify-content: center;
+  gap: 1px;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.stat-block {
+  flex: 1;
+  padding: 3rem;
+  text-align: center;
+  position: relative;
+}
+
+.stat-block::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: rgba(255,255,255,0.08);
+}
+
+.stat-block:last-child::after { display: none; }
+
+.stat-number {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-number .highlight {
+  background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---- Testimonial ---- */
+.testimonial {
+  padding: 8rem 3rem;
+  background: var(--white);
+  position: relative;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.testimonial-left .section-tag { margin-bottom: 1rem; }
+
+.testimonial-left h2 {
+  font-weight: 800;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--navy);
+  margin-bottom: 1rem;
+}
+
+.testimonial-left p {
+  font-size: 0.95rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+}
+
+.testimonial-card {
+  background: var(--off-white);
+  border-radius: 16px;
+  padding: 3rem;
+  position: relative;
+  border: 1px solid var(--gray-100);
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--orange), var(--blue));
+  border-radius: 4px 0 0 4px;
+}
+
+.testimonial-quote-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--orange), var(--orange-bright));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.testimonial-text {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 400;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--navy);
+  margin-bottom: 2rem;
+}
+
+.testimonial-author-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.testimonial-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--white);
+}
+
+.testimonial-meta h4 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.testimonial-meta p {
+  font-size: 0.8rem;
+  color: var(--gray-400);
+  margin-top: 0.15rem;
+}
+
+/* ---- Member Types ---- */
+.member-types {
+  padding: 8rem 3rem;
+  background: var(--off-white);
+}
+
+.member-types .section-header {
+  margin-bottom: 4rem;
+}
+
+.types-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.type-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.25rem;
+  border: 1px solid var(--gray-100);
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.type-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  transition: height 0.4s;
+}
+
+.type-card:nth-child(1)::before { background: linear-gradient(90deg, var(--blue), var(--blue-bright)); }
+.type-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--orange-bright)); }
+.type-card:nth-child(3)::before { background: linear-gradient(90deg, var(--navy), var(--blue)); }
+.type-card:nth-child(4)::before { background: linear-gradient(90deg, var(--orange-bright), #fbbf24); }
+
+.type-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0, 52, 109, 0.1);
+}
+
+.type-card:hover::before { height: 5px; }
+
+.type-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.type-icon-blue { background: rgba(0, 91, 170, 0.08); }
+.type-icon-orange { background: rgba(219, 107, 48, 0.08); }
+.type-icon-navy { background: rgba(0, 52, 109, 0.08); }
+.type-icon-gold { background: rgba(251, 191, 36, 0.1); }
+
+.type-icon svg { width: 24px; height: 24px; }
+
+.type-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+.type-card p {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.55;
+}
+
+/* ---- CTA Section ---- */
+.cta {
+  padding: 8rem 3rem;
+  background: var(--white);
+}
+
+.cta-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--navy-deep);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem 3rem;
+}
+
+.cta-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 91, 170, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 50%, rgba(219, 107, 48, 0.2) 0%, transparent 50%);
+}
+
+.cta-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 80px,
+    rgba(255,255,255,0.02) 80px,
+    rgba(255,255,255,0.02) 81px
+  );
+}
+
+.cta-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.cta-inner .section-tag {
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  color: var(--orange-bright);
+}
+
+.cta-inner .section-tag::before { background: var(--orange); }
+
+.cta-inner h2 {
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.cta-inner p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+/* ---- Footer ---- */
+.footer {
+  padding: 4rem 3rem 2rem;
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.footer-brand p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+  margin-top: 1.25rem;
+  max-width: 280px;
+}
+
+.footer-col h4 {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col a { color: rgba(255,255,255,0.3); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+.footer-col a:hover { color: var(--orange-bright); }
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .types-grid { grid-template-columns: 1fr 1fr; }
+  .split-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .testimonial-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-center { display: none; }
+  .hero { padding: 8rem 2rem 4rem; }
+  .hero-stats { flex-wrap: wrap; gap: 2rem; }
+  .stats-row { flex-wrap: wrap; }
+  .stat-block { flex: none; width: 50%; }
+  .types-grid { grid-template-columns: 1fr; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-logo">
+    <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" style="height:32px;width:auto;">
+      <defs><style>.nw0{fill:rgba(255,255,255,0.85);}.nw1{fill:rgba(255,255,255,0.5);}</style></defs>
+      <g>
+        <path class="nw0" d="M151.7,51.4c0-4.4,3-6.8,5.9-6.8s4.5,1.9,4.5,4.9v12.1h3.6v-12.8c0-4.4-3-7.4-7.4-7.4s-5.2,1.2-6.6,3.3v-2.8h-3.5v19.8h3.6v-10.2Z"/>
+        <path class="nw0" d="M179.3,61.8c3.2,0,5.7-1.2,7.2-3.6.5,2.2,2.2,3.6,4.5,3.6s2.4-.4,3.6-1h.2c0-.1-.9-3-.9-3l-.3.2c-.6.3-1.3.5-1.9.5s-1.9-.3-1.9-2.2v-14.5h-3.5v2.8c-1.5-2.1-3.9-3.3-7-3.3-6.6,0-9.6,5.3-9.6,10.3s3,10.1,9.6,10.1h0ZM179.8,58.5c-3.8,0-6.4-2.8-6.4-6.9s1.7-6.9,6.4-6.9,6.6,2.8,6.6,6.9-2.7,6.9-6.5,6.9h0Z"/>
+        <path class="nw0" d="M198.9,55.4c0,4.7,3.3,6.4,6.2,6.4s3.6-.7,5.2-1.9h.2c0-.1-1.2-2.8-1.2-2.8l-.3.2c-.9.7-2.1,1.1-3.2,1.1s-3.2-.8-3.2-3.2v-10.2h6.1v-3.3h-6.1v-5.3h-3.6v5.3h-4.1v3.3h4.1v10.3h0Z"/>
+        <path class="nw0" d="M215.9,38.1c1.5,0,2.6-1.1,2.6-2.5s-1.1-2.6-2.6-2.6-2.6,1.1-2.6,2.6,1.1,2.5,2.6,2.5Z"/>
+        <path class="nw0" d="M214.1,41.8h3.6v19.8h-3.6v-19.8Z"/>
+        <path class="nw0" d="M232,61.8c5.8,0,9.9-4.3,9.9-10.2s-4.2-10.2-9.9-10.2-9.9,4.3-9.9,10.2,4.2,10.2,9.9,10.2ZM232,44.7c3.8,0,6.4,2.8,6.4,6.9s-2.6,6.9-6.4,6.9-6.4-2.8-6.4-6.9,2.6-6.9,6.4-6.9Z"/>
+        <path class="nw0" d="M249.7,51.4c0-4.4,3-6.8,5.9-6.8s4.5,1.9,4.5,4.9v12.1h3.6v-12.8c0-4.4-3-7.4-7.4-7.4s-5.2,1.2-6.6,3.3v-2.8h-3.5v19.8h3.6v-10.2h0Z"/>
+        <path class="nw0" d="M294.4,41.8l-5.1,14.6-5.1-14.6h-3.3l-5.1,14.6-5.1-14.4v-.2h-3.9l7.3,19.6v.2h3.2l5.3-14.2,5.1,14v.2h3.2l7.4-19.8h-3.9Z"/>
+        <path class="nw0" d="M303.7,38.1c1.5,0,2.6-1.1,2.6-2.5s-1.1-2.6-2.6-2.6-2.6,1.1-2.6,2.6,1.1,2.5,2.6,2.5Z"/>
+        <path class="nw0" d="M301.9,41.8h3.6v19.8h-3.6v-19.8Z"/>
+        <path class="nw0" d="M326.5,58.6v3h3.5v-27.6h-3.6v10.5c-1.5-2-3.9-3.2-6.9-3.2-4.6,0-9.6,3.2-9.6,10.3s3,10.2,9.6,10.2,5.5-1.1,7-3.2h0ZM319.9,58.5c-3.8,0-6.4-2.9-6.4-6.9s2-6.9,6.4-6.9,6.6,2.8,6.6,6.9-2.7,6.9-6.6,6.9Z"/>
+        <path class="nw0" d="M352.4,50.8c0-5.8-3.3-9.4-8.5-9.4s-9.8,5.2-9.8,10.4,3.1,10.1,9.8,10.1,6-1.4,8.2-4.2l.2-.2-2.3-2.1-.2.3c-1.2,1.9-3.2,3-5.6,3-4,0-6.1-2.9-6.4-5.7h14.7v-2.1h0ZM343.8,44.6c3.3,0,5,1.9,5.1,5.4h-11.2c.6-3.4,2.8-5.4,6.1-5.4h0Z"/>
+        <path class="nw0" d="M173.7,87v12.1h3.6v-12.8c0-4.6-2.7-7.4-6.9-7.4s-5.2,1.4-6.5,3.9c-1-2.5-3.3-3.9-6.3-3.9s-4.5,1.1-5.9,3.3v-2.8h-3.5v19.8h3.6v-10.2c0-4.7,2.6-6.8,5.2-6.8s4,1.9,4,4.9v12.1h3.6v-10.2c0-4.7,2.6-6.8,5.2-6.8s4,1.9,4,4.9h0Z"/>
+        <path class="nw0" d="M205.2,95.5c-.6.3-1.3.5-1.9.5s-1.9-.3-1.9-2.2v-14.5h-3.5v2.8c-1.5-2.1-3.9-3.3-7-3.3-6.6,0-9.6,5.3-9.6,10.3s3,10.1,9.6,10.1,5.7-1.2,7.2-3.6c.5,2.2,2.2,3.6,4.5,3.6s2.4-.4,3.6-1h.2c0-.1-.9-3-.9-3l-.3.2h0ZM191.3,96.1c-3.8,0-6.4-2.8-6.4-6.9s1.7-6.9,6.4-6.9,6.6,2.8,6.6,6.9-2.7,6.9-6.5,6.9h0Z"/>
+        <path class="nw0" d="M209.5,79.3v19.8h3.6v-11c0-4.2,2.5-5.7,4.8-5.7s1.8.2,2.6.6h.3c0,.1.7-3.2.7-3.2h-.2c-.9-.5-1.9-.6-3-.6-2.3,0-4.1.9-5.2,2.6v-2.4h-3.5Z"/>
+        <path class="nw0" d="M237.4,99.1h5.2l-11.3-10.5,10.1-9.3h-5.1l-8.4,7.9v-15.7h-3.6v27.6h3.6v-8.8l9.3,8.7h0Z"/>
+        <path class="nw0" d="M252.8,78.9c-6.4,0-9.8,5.2-9.8,10.4s3.1,10.1,9.8,10.1,6-1.4,8.2-4.2l.2-.2-2.3-2.1-.2.3c-1.2,1.9-3.2,3-5.6,3-4,0-6.1-2.9-6.4-5.7h14.7v-2.1c0-5.8-3.3-9.4-8.5-9.4h0ZM252.7,82c3.3,0,5,1.9,5.1,5.4h-11.2c.6-3.4,2.8-5.4,6.1-5.4h0Z"/>
+        <path class="nw0" d="M276.9,94.9c-.9.7-2.1,1.1-3.2,1.1s-3.2-.8-3.2-3.2v-10.2h6.1v-3.3h-6.1v-5.3h-3.6v5.3h-4.1v3.3h4.1v10.3c0,4.7,3.3,6.4,6.2,6.4s3.6-.7,5.2-1.9h.2c0-.1-1.2-2.8-1.2-2.8l-.3.2h0Z"/>
+        <path class="nw0" d="M283.8,70.5c-1.5,0-2.6,1.1-2.6,2.6s1.1,2.5,2.6,2.5,2.6-1.1,2.6-2.5-1.1-2.6-2.6-2.6Z"/>
+        <path class="nw0" d="M282,79.3h3.6v19.8h-3.6v-19.8Z"/>
+        <path class="nw0" d="M301.3,78.9c-2.7,0-5.2,1.2-6.6,3.3v-2.8h-3.5v19.8h3.6v-10.2c0-4.4,3-6.8,5.9-6.8s4.5,1.9,4.5,4.9v12.1h3.6v-12.8c0-4.4-3-7.4-7.4-7.4h0Z"/>
+        <path class="nw0" d="M329.5,81.8c-1.4-1.9-3.8-2.9-7-2.9-6.6,0-9.6,5.2-9.6,10s3.9,9.9,9.7,9.9,5.5-1,6.9-3.1v3.1c0,3.8-2.4,6.2-6.2,6.2s-6-1.8-7-4.9v-.3c0,0-3.3,1.5-3.3,1.5v.2c1.4,4.2,5.3,6.8,10.2,6.8s9.9-3.9,9.9-9.8v-19h-3.5v2.5h0ZM322.9,95.5c-4.7,0-6.4-3.6-6.4-6.7s2.5-6.6,6.4-6.6,6.6,2.6,6.6,6.6-2.6,6.7-6.6,6.7Z"/>
+        <path class="nw0" d="M163.7,119.3c-1.4-1.9-3.8-2.9-7-2.9-6.6,0-9.6,5.2-9.6,10s3.9,9.9,9.7,9.9,5.5-1,6.9-3.1v3.1c0,3.8-2.4,6.2-6.2,6.2s-6-1.8-7-4.9v-.3c0,0-3.3,1.5-3.3,1.5v.2c1.4,4.2,5.3,6.8,10.2,6.8s9.9-3.9,9.9-9.8v-19h-3.5v2.5h0ZM157.1,133c-4.7,0-6.4-3.6-6.4-6.7s2.5-6.6,6.4-6.6,6.6,2.6,6.6,6.6-2.6,6.7-6.6,6.7Z"/>
+        <path class="nw0" d="M180.8,116.6c-2.3,0-4.1.9-5.2,2.6v-2.4h-3.5v19.8h3.6v-11c0-4.2,2.5-5.7,4.8-5.7s1.8.2,2.6.6h.3c0,.1.7-3.2.7-3.2h-.2c-.9-.5-1.9-.6-3-.6h0Z"/>
+        <path class="nw0" d="M195.1,116.4c-5.8,0-9.9,4.3-9.9,10.2s4.2,10.2,9.9,10.2,9.9-4.3,9.9-10.2-4.2-10.2-9.9-10.2ZM195.1,133.5c-3.8,0-6.4-2.8-6.4-6.9s2.6-6.9,6.4-6.9,6.4,2.8,6.4,6.9-2.6,6.9-6.4,6.9Z"/>
+        <path class="nw0" d="M222.5,126.8c0,4.6-3,6.7-5.7,6.7s-4.5-1.9-4.5-4.9v-11.8h-3.6v12.6c0,4.4,3,7.4,7.4,7.4s5.1-1.2,6.5-3.3v3.1h3.5v-19.8h-3.6v10Z"/>
+        <path class="nw0" d="M241.9,116.4c-3,0-5.5,1.1-7,3.3v-2.8h-3.5v28.3h3.6v-11.7c1.6,2.1,4,3.2,6.9,3.2,6.6,0,9.6-5.2,9.6-10.1s-3.3-10.2-9.6-10.2ZM241.5,119.7c4.4,0,6.4,3.4,6.4,6.8s-2.6,6.8-6.4,6.8-6.6-2.8-6.6-6.8,2.7-6.8,6.6-6.8Z"/>
+      </g>
+      <path class="nw1" d="M64.7,34.9c-30.7,0-55.7,25-55.7,55.7s25,55.7,55.7,55.7,55.7-25,55.7-55.7-25-55.7-55.7-55.7ZM116.1,90.5c0,4.6-.7,9.1-1.8,13.3h-20.8v-26.7h20.8c1.1,4.3,1.8,8.7,1.8,13.3h0ZM13.2,90.5c0-4.6.7-9.1,1.8-13.3h20.8v26.7H15c-1.1-4.3-1.8-8.7-1.8-13.3h0ZM64.3,62.3l.3-.2.3.2,22.2,12.8-22.5,13-22.5-13,22.2-12.8ZM16.3,73c1.4-3.9,3.3-7.6,5.5-11l11,11h-16.5,0ZM32.9,108.1l-11,11c-2.3-3.4-4.1-7.1-5.5-11h16.5ZM40,104.7v-26l22.5,13v26l-22.5-13ZM66.8,117.7v-26l22.5-13v26l-22.5,13ZM113,108c-1.4,3.9-3.3,7.6-5.5,11l-11-11h16.5ZM96.5,73l11-11c2.3,3.4,4.1,7.1,5.5,11h-16.5Z"/>
+    </svg>
+  </div>
+  <ul class="nav-center">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Members</a></li>
+    <li><a href="#">OneShop</a></li>
+    <li><a href="#">Events</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#" class="nav-login">Member Login</a>
+    <a href="#" class="nav-cta">Join NMG</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-crystal">
+    <svg viewBox="0 0 216 216" xmlns="http://www.w3.org/2000/svg">
+      <path fill="rgba(255,255,255,1)" d="M108,4.1c-57.3,0-104,46.7-104,104,0,57.3,46.7,104,104,104,57.3,0,104-46.7,104-104S165.3,4.1,108,4.1ZM204.1,108.1c0,8.6-1.2,17-3.4,24.9h-38.9v-49.8h38.9c2.1,8,3.4,16.3,3.4,24.9ZM11.9,108.1c0-8.6,1.2-16.9,3.4-24.9h38.9v49.8H15.2c-2.1-8-3.4-16.3-3.4-24.9ZM107.4,55.4l.6-.4.6.4,41.4,23.9-42.1,24.3-42.1-24.3,41.4-23.9ZM17.7,75.3c2.7-7.3,6.1-14.2,10.3-20.6l20.6,20.6h-30.9ZM48.6,140.9l-20.5,20.5c-4.2-6.3-7.7-13.3-10.3-20.5h30.8ZM62,134.7v-1.6s0-47,0-47l42.1,24.3v48.6s-42.1-24.3-42.1-24.3ZM111.9,159v-48.6s42.1-24.3,42.1-24.3v47s0,1.6,0,1.6l-42.1,24.3ZM198.3,140.9c-2.7,7.3-6.1,14.2-10.3,20.5l-20.5-20.5h30.8ZM167.4,75.3l20.6-20.6c4.2,6.3,7.7,13.3,10.3,20.6h-30.9ZM183.2,48.4l-26,26-42.9-24.8,30.3-30.3c15.2,6.3,28.4,16.4,38.5,29.1ZM136.6,16.3l-28.6,28.6-28.6-28.6c9-2.8,18.6-4.3,28.6-4.3,10,0,19.6,1.5,28.6,4.3ZM71.3,19.3l30.3,30.3-42.9,24.8-26-26c10.1-12.7,23.3-22.8,38.5-29.1ZM32.8,167.8l26-26,42.9,24.8-30.3,30.3c-15.2-6.3-28.4-16.4-38.5-29.1ZM79.4,199.9l28.6-28.6,28.6,28.6c-9,2.8-18.6,4.3-28.6,4.3s-19.6-1.5-28.6-4.3ZM144.7,196.9l-30.3-30.3,42.9-24.8,26,26c-10.1,12.7-23.3,22.8-38.5,29.1Z"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-dot"></span>
+      <span>Nationwide Marketing Group</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="outline-text">Built for</span><br>
+      <span class="gradient-text">independents.</span>
+    </h1>
+    <p class="hero-desc">
+      The buying power of 5,000+ retailers. The technology of a national chain. The soul of your neighborhood store. This is what happens when independents unite.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn-gradient">
+        Become a Member
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#" class="btn-ghost">
+        Watch Our Story
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-value">5<span class="accent">,</span>000<span class="accent">+</span></div>
+        <div class="hero-stat-label">Member Companies</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">14K<span class="accent">+</span></div>
+        <div class="hero-stat-label">Storefronts</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value"><span class="accent">$</span>50B</div>
+        <div class="hero-stat-label">Buying Power</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-value">350<span class="accent">+</span></div>
+        <div class="hero-stat-label">Vendor Partners</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="angle-divider"></div>
+
+<!-- Services -->
+<section class="services">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-tag">Our Services</div>
+      <h2 class="section-title">Six pillars of<br>independent power</h2>
+    </div>
+    <p class="section-desc">Everything you need to compete with the big boxes — from pricing to pixels.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-cell">
+      <div class="service-cell-number">01</div>
+      <h3>Buying Programs</h3>
+      <p>Exclusive vendor pricing, rebates, and promotional programs across appliances, furniture, mattress, lighting, and electronics.</p>
+      <a href="#" class="service-cell-link">Explore <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-cell">
+      <div class="service-cell-number">02</div>
+      <h3>OneShop E-Commerce</h3>
+      <p>A full-featured e-commerce platform purpose-built for independent retailers, with real-time inventory and consumer financing.</p>
+      <a href="#" class="service-cell-link">See platform <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-cell">
+      <div class="service-cell-number">03</div>
+      <h3>Marketing & Advertising</h3>
+      <p>Co-op advertising, digital campaigns, and brand assets that help your store compete for attention in your local market.</p>
+      <a href="#" class="service-cell-link">Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-cell">
+      <div class="service-cell-number">04</div>
+      <h3>Education & Training</h3>
+      <p>PrimaLoft Academy, industry events, and sales training that sharpen your team and elevate the customer experience.</p>
+      <a href="#" class="service-cell-link">View programs <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-cell">
+      <div class="service-cell-number">05</div>
+      <h3>Business Solutions</h3>
+      <p>Consumer financing, extended warranties, logistics, and operational tools that streamline your back office.</p>
+      <a href="#" class="service-cell-link">Discover <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="service-cell">
+      <div class="service-cell-number">06</div>
+      <h3>Community & Events</h3>
+      <p>PrimeTime buying shows, regional events, and peer groups that connect you with the largest network of independents.</p>
+      <a href="#" class="service-cell-link">See events <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- OneShop Feature -->
+<section class="split-feature">
+  <div class="split-grid">
+    <div class="split-visual">
+      <div class="split-mockup">
+        <div class="split-mockup-bar">
+          <span class="split-mockup-dot"></span>
+          <span class="split-mockup-dot"></span>
+          <span class="split-mockup-dot"></span>
+        </div>
+        <div class="split-mockup-body">
+          <div class="split-mockup-card">
+            <div class="split-mockup-card-img"></div>
+            <div class="split-mockup-card-text"><span></span><span></span><span></span></div>
+          </div>
+          <div class="split-mockup-card">
+            <div class="split-mockup-card-img"></div>
+            <div class="split-mockup-card-text"><span></span><span></span><span></span></div>
+          </div>
+          <div class="split-mockup-card">
+            <div class="split-mockup-card-img"></div>
+            <div class="split-mockup-card-text"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="split-badge">
+        <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        Powered by OneShop
+      </div>
+    </div>
+    <div class="split-content">
+      <div class="section-tag">E-Commerce Platform</div>
+      <h2>Your store,<br>online &mdash; finally.</h2>
+      <p class="lead">OneShop is the only e-commerce platform built specifically for independent home goods retailers. Real products, real inventory, real financing — no guesswork.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-check"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <h4>Real-Time Inventory Sync</h4>
+            <p>Connected to your vendor catalogs and in-store POS</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <h4>Consumer Financing Built In</h4>
+            <p>Offer 0% financing at checkout, just like the big boxes</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg fill="none" stroke="white" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+          <div>
+            <h4>White-Labeled to Your Brand</h4>
+            <p>Your domain, your look, your customer relationships</p>
+          </div>
+        </div>
+      </div>
+      <a href="#" class="btn-gradient">
+        Explore OneShop
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="angle-divider angle-divider-reverse" style="background:var(--off-white)"></div>
+<section class="momentum-stats">
+  <div class="stats-row">
+    <div class="stat-block">
+      <div class="stat-number">5<span class="highlight">,</span>000<span class="highlight">+</span></div>
+      <div class="stat-label">Member Companies</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">14<span class="highlight">,</span>000<span class="highlight">+</span></div>
+      <div class="stat-label">Storefronts</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number">350<span class="highlight">+</span></div>
+      <div class="stat-label">Vendor Partners</div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-number"><span class="highlight">$</span>50B</div>
+      <div class="stat-label">Buying Power</div>
+    </div>
+  </div>
+</section>
+<div class="angle-divider" style="background:var(--navy-deep)"></div>
+
+<!-- Testimonial -->
+<section class="testimonial">
+  <div class="testimonial-grid">
+    <div class="testimonial-left">
+      <div class="section-tag">Member Stories</div>
+      <h2>Hear it from<br>our members</h2>
+      <p>Real retailers. Real results. The NMG community is built on shared success.</p>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-quote-icon">
+        <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
+      </div>
+      <p class="testimonial-text">"NMG changed the trajectory of our business. The buying programs gave us margins we never thought possible, and the OneShop platform brought us into the digital age. But honestly? It's the people. The community. That's what makes NMG different."</p>
+      <div class="testimonial-author-row">
+        <div class="testimonial-avatar">SR</div>
+        <div class="testimonial-meta">
+          <h4>Sarah Richardson</h4>
+          <p>Owner, Richardson's Home &mdash; Charlotte, NC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Member Types -->
+<section class="member-types">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="section-tag">Who We Serve</div>
+      <h2 class="section-title">Built for every<br>kind of independent</h2>
+    </div>
+  </div>
+  <div class="types-grid">
+    <div class="type-card">
+      <div class="type-icon type-icon-blue">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#005baa" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h3>Appliance Dealers</h3>
+      <p>From kitchen suites to laundry pairs, we connect you with the top appliance brands and the pricing to stay competitive.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon type-icon-orange">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#db6b30" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg>
+      </div>
+      <h3>Furniture Retailers</h3>
+      <p>Access the brands, buying programs, and marketing support to compete with national furniture chains in your market.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon type-icon-navy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#00346d" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>
+      </div>
+      <h3>Mattress Stores</h3>
+      <p>Exclusive mattress programs, sleep technology partnerships, and retail training designed for sleep specialists.</p>
+    </div>
+    <div class="type-card">
+      <div class="type-icon type-icon-gold">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </div>
+      <h3>Lighting Showrooms</h3>
+      <p>Curate stunning lighting selections with preferred pricing from top decorative and architectural lighting manufacturers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-container">
+    <div class="cta-inner">
+      <div class="section-tag">Get Started</div>
+      <h2>Ready to build<br>something bigger?</h2>
+      <p>Join the largest community of independent home goods retailers in the country. No contracts. No minimums. Just a better way to do business.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-gradient">
+          Start Membership
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">Talk to Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <svg viewBox="0 0 97.2 97" xmlns="http://www.w3.org/2000/svg" style="height:36px;width:auto;">
+        <path fill="rgba(255,255,255,0.4)" d="M48.6,2.6c-25.4,0-46,20.6-46,46s20.6,46,46,46c25.4,0,46-20.6,46-46,0-25.4-20.6-46-46-46ZM91.1,48.6c0,3.8-.6,7.5-1.5,11h-17.2v-22h17.2c.9,3.5,1.5,7.2,1.5,11ZM6.1,48.6c0-3.8.6-7.5,1.5-11h17.2v22H7.6c-.9-3.5-1.5-7.2-1.5-11ZM48.3,25.3l.3-.2.3.2,18.3,10.6-18.6,10.7-18.6-10.7,18.3-10.6ZM8.7,34.1c1.2-3.2,2.7-6.3,4.6-9.1l9.1,9.1h-13.7ZM22.3,63.1l-9.1,9.1c-1.9-2.8-3.4-5.9-4.6-9.1h13.6ZM28.3,60.3v-.7s0-20.8,0-20.8l18.6,10.7v21.5s-18.6-10.7-18.6-10.7ZM50.3,71.1v-21.5s18.6-10.7,18.6-10.7v20.8s0,.7,0,.7l-18.6,10.7ZM88.5,63.1c-1.2,3.2-2.7,6.3-4.6,9.1l-9.1-9.1h13.6ZM74.9,34.1l9.1-9.1c1.9,2.8,3.4,5.9,4.6,9.1h-13.7ZM81.9,22.2l-11.5,11.5-19-11,13.4-13.4c6.7,2.8,12.6,7.3,17,12.9ZM61.3,8l-12.7,12.7-12.7-12.7c4-1.2,8.2-1.9,12.7-1.9,4.4,0,8.7.7,12.7,1.9ZM32.4,9.3l13.4,13.4-19,11-11.5-11.5c4.5-5.6,10.3-10.1,17-12.9ZM15.3,75l11.5-11.5,19,11-13.4,13.4c-6.7-2.8-12.6-7.3-17-12.9ZM35.9,89.2l12.7-12.7,12.7,12.7c-4,1.2-8.2,1.9-12.7,1.9s-8.7-.7-12.7-1.9ZM64.8,87.9l-13.4-13.4,19-11,11.5,11.5c-4.5,5.6-10.3,10.1-17,12.9Z"/>
+      </svg>
+      <p>Empowering independent retailers with the collective strength to compete, grow, and thrive.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About NMG</a></li>
+        <li><a href="#">Leadership</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Buying Programs</a></li>
+        <li><a href="#">OneShop</a></li>
+        <li><a href="#">Marketing</a></li>
+        <li><a href="#">Education</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">PrimeTime</a></li>
+        <li><a href="#">Member Portal</a></li>
+        <li><a href="#">Vendor Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Nationwide Marketing Group. All rights reserved.</span>
+    <span>Privacy &middot; Terms &middot; Accessibility</span>
+  </div>
+</footer>
+
+</body>
+</html>

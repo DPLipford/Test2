@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMG Website Design Explorations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Libre Franklin', sans-serif;
+  background: #0a0a0f;
+  color: #ffffff;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 6rem 3rem;
+}
+
+.header {
+  margin-bottom: 5rem;
+}
+
+.header-tag {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #db6b30;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header-tag::before {
+  content: '';
+  width: 24px;
+  height: 3px;
+  background: #db6b30;
+  border-radius: 3px;
+}
+
+.header h1 {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.header p {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.concepts {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.concept-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  text-decoration: none;
+  color: inherit;
+}
+
+.concept-card:hover {
+  border-color: rgba(219, 107, 48, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.concept-info {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.concept-number {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #db6b30;
+  margin-bottom: 1rem;
+}
+
+.concept-name {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.concept-subtitle {
+  font-family: 'Libre Franklin', sans-serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1.25rem;
+}
+
+.concept-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.concept-traits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.trait {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.5);
+}
+
+.concept-link {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #db6b30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: gap 0.3s;
+}
+
+.concept-card:hover .concept-link { gap: 0.8rem; }
+
+.concept-preview {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+/* Concept 1 Preview: warm circles */
+.preview-1 {
+  background: linear-gradient(135deg, #fdfaf6 0%, #fef0e6 100%);
+}
+
+.preview-1::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  right: 10%;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(219, 107, 48, 0.15) 0%, transparent 70%);
+}
+
+.preview-1::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  left: 15%;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 91, 170, 0.1) 0%, transparent 70%);
+}
+
+.preview-1-card {
+  position: absolute;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 52, 109, 0.08);
+}
+
+.preview-1-card-1 {
+  width: 180px;
+  height: 120px;
+  top: 20%;
+  left: 15%;
+  transform: rotate(-3deg);
+  background: linear-gradient(135deg, #00346d, #005baa);
+}
+
+.preview-1-card-2 {
+  width: 140px;
+  height: 160px;
+  top: 25%;
+  right: 15%;
+  transform: rotate(4deg);
+}
+
+.preview-1-card-3 {
+  width: 100px;
+  height: 100px;
+  bottom: 15%;
+  left: 35%;
+  background: #db6b30;
+  border-radius: 16px;
+  transform: rotate(-1deg);
+}
+
+/* Concept 2 Preview: geometric angles */
+.preview-2 {
+  background: linear-gradient(135deg, #001a3a 0%, #00346d 100%);
+}
+
+.preview-2::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.03) 40px,
+    rgba(255,255,255,0.03) 41px
+  );
+}
+
+.preview-2::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 300px;
+  height: 300px;
+  background: conic-gradient(from 180deg, transparent, rgba(219, 107, 48, 0.15), transparent);
+  animation: spin 20s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0); }
+  100% { transform: rotate(360deg); }
+}
+
+.preview-2-grid {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  right: 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.preview-2-cell {
+  height: 80px;
+  background: rgba(0, 26, 58, 0.9);
+}
+
+.preview-2-accent {
+  position: absolute;
+  bottom: 15%;
+  left: 10%;
+  right: 10%;
+  height: 60px;
+  background: linear-gradient(90deg, #db6b30, transparent);
+  border-radius: 8px;
+  opacity: 0.3;
+}
+
+/* Concept 3 Preview: textured warmth */
+.preview-3 {
+  background: linear-gradient(135deg, #faf7f2 0%, #f5efe8 100%);
+}
+
+.preview-3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 28px, rgba(61, 50, 40, 0.03) 28px, rgba(61, 50, 40, 0.03) 30px);
+}
+
+.preview-3-card {
+  position: absolute;
+  border-radius: 16px;
+  border: 1px solid #e8dfd4;
+}
+
+.preview-3-card-1 {
+  width: 70%;
+  height: 55%;
+  top: 12%;
+  left: 8%;
+  background: #e8dfd4;
+}
+
+.preview-3-card-2 {
+  width: 45%;
+  height: 40%;
+  bottom: 12%;
+  right: 8%;
+  background: white;
+  box-shadow: 0 8px 24px rgba(61, 50, 40, 0.06);
+}
+
+.preview-3-accent {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #db6b30;
+  box-shadow: 0 4px 16px rgba(219, 107, 48, 0.2);
+  z-index: 2;
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.2);
+}
+
+.footer-note strong { color: rgba(255,255,255,0.4); }
+
+@media (max-width: 768px) {
+  .concept-card { grid-template-columns: 1fr; }
+  .concept-preview { min-height: 240px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-tag">NMG Website Redesign</div>
+    <h1>Design Explorations</h1>
+    <p>Three visually distinct creative directions for the Nationwide Marketing Group website. Each concept pushes a unique aesthetic while honoring the brand's commitment to community and independent retail.</p>
+  </div>
+
+  <div class="concepts">
+
+    <!-- Concept 1 -->
+    <a href="concept-1-the-collective.html" class="concept-card">
+      <div class="concept-info">
+        <div class="concept-number">Concept 01</div>
+        <h2 class="concept-name">The Collective</h2>
+        <div class="concept-subtitle">Editorial warmth meets magazine refinement</div>
+        <p class="concept-desc">An editorial, magazine-inspired direction with oversized Prompt typography, overlapping organic circles, and a warm cream-to-orange palette. Feels like a premium lifestyle publication that happens to be a membership organization.</p>
+        <div class="concept-traits">
+          <span class="trait">Organic Circles</span>
+          <span class="trait">Magazine Editorial</span>
+          <span class="trait">Warm Cream Palette</span>
+          <span class="trait">Oversized Type</span>
+          <span class="trait">Layered Cards</span>
+        </div>
+        <div class="concept-link">
+          View Full Exploration
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+      <div class="concept-preview preview-1">
+        <div class="preview-1-card preview-1-card-1"></div>
+        <div class="preview-1-card preview-1-card-2"></div>
+        <div class="preview-1-card preview-1-card-3"></div>
+      </div>
+    </a>
+
+    <!-- Concept 2 -->
+    <a href="concept-2-momentum.html" class="concept-card">
+      <div class="concept-info">
+        <div class="concept-number">Concept 02</div>
+        <h2 class="concept-name">Momentum</h2>
+        <div class="concept-subtitle">Bold geometric energy and dynamic power</div>
+        <p class="concept-desc">An energetic, high-contrast direction with angled dividers, gradient text treatments, numbered grid services, and a deep navy-to-orange gradient system. Feels like a forward-thinking tech company that champions independents.</p>
+        <div class="concept-traits">
+          <span class="trait">Diagonal Lines</span>
+          <span class="trait">Gradient Text</span>
+          <span class="trait">Dark Mode Hero</span>
+          <span class="trait">Numbered Grid</span>
+          <span class="trait">Conic Gradients</span>
+        </div>
+        <div class="concept-link">
+          View Full Exploration
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+      <div class="concept-preview preview-2">
+        <div class="preview-2-grid">
+          <div class="preview-2-cell"></div>
+          <div class="preview-2-cell"></div>
+          <div class="preview-2-cell"></div>
+          <div class="preview-2-cell"></div>
+          <div class="preview-2-cell"></div>
+          <div class="preview-2-cell"></div>
+        </div>
+        <div class="preview-2-accent"></div>
+      </div>
+    </a>
+
+    <!-- Concept 3 -->
+    <a href="concept-3-hearthstone.html" class="concept-card">
+      <div class="concept-info">
+        <div class="concept-number">Concept 03</div>
+        <h2 class="concept-name">Hearthstone</h2>
+        <div class="concept-subtitle">Textured craft and handmade warmth</div>
+        <p class="concept-desc">A tactile, grounded direction with woven background textures, earthy bark-and-sand tones, layered photo stacks, and generous rounded corners. Feels like walking into a beautifully curated home store.</p>
+        <div class="concept-traits">
+          <span class="trait">Woven Textures</span>
+          <span class="trait">Earth Tones</span>
+          <span class="trait">Layered Depth</span>
+          <span class="trait">Organic Shapes</span>
+          <span class="trait">Grain Overlay</span>
+        </div>
+        <div class="concept-link">
+          View Full Exploration
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+      <div class="concept-preview preview-3">
+        <div class="preview-3-card preview-3-card-1"></div>
+        <div class="preview-3-card preview-3-card-2"></div>
+        <div class="preview-3-accent"></div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="footer-note">
+    <p><strong>Nationwide Marketing Group</strong> &mdash; Website Design Explorations &mdash; 2026</p>
+    <p style="margin-top:0.5rem;">Open each HTML file in a browser to view the full-page interactive concept.</p>
+  </div>
+</div>
+
+</body>
+</html>
